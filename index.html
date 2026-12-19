@@ -51,11 +51,22 @@
   .share-panel { width:min(360px,100%); padding:22px; border-radius:28px; text-align:center; background:linear-gradient(145deg,#fffafd,#f4eaff); border:1px solid rgba(255,255,255,.95); box-shadow:0 22px 70px rgba(50,30,70,.25); }
   .share-panel h2 { margin:0 0 7px; font-size:23px; letter-spacing:3px; }
   .share-panel p { margin:0 0 16px; font-size:13px; opacity:.7; }
-  .share-card { padding:18px 16px 14px; border-radius:22px; background:white; box-shadow:0 5px 22px rgba(120,90,140,.12); }
-  .share-card strong { display:block; font-size:19px; letter-spacing:2px; margin-bottom:5px; }
-  .share-card small { display:block; font-size:12px; color:#8b7892; margin-bottom:13px; }
-  .share-card img { width:190px; height:190px; display:block; margin:0 auto 10px; }
-  .share-card em { display:block; font-style:normal; font-size:11px; color:#9b8aa2; }
+  .share-panel { width:min(420px,100%); padding:18px; border-radius:30px; text-align:center; background:rgba(255,250,253,.96); border:1px solid rgba(255,255,255,.95); box-shadow:0 22px 70px rgba(50,30,70,.25); }
+  .share-panel h2 { margin:0 0 5px; font-size:20px; letter-spacing:2px; }
+  .share-panel p { margin:0 0 13px; font-size:12px; opacity:.65; }
+  .share-card { position:relative; overflow:hidden; min-height:300px; box-sizing:border-box; padding:26px 24px 112px; border-radius:20px; text-align:left; color:#624d42; background:radial-gradient(ellipse at 88% 12%,rgba(255,219,164,.75),transparent 34%),linear-gradient(145deg,#fff9e9 0%,#fff1e3 48%,#f8e7d8 100%); border:1px solid #ead5bc; box-shadow:inset 0 0 0 5px rgba(255,255,255,.48),0 8px 22px rgba(117,83,55,.12); }
+  .share-card:before { content:""; position:absolute; inset:12px; border:1px solid rgba(177,137,99,.35); border-radius:13px; pointer-events:none; }
+  .share-card:after { content:"✦  ✧  ✦"; position:absolute; top:24px; right:25px; color:#c59a68; font-size:17px; letter-spacing:5px; }
+  .share-card .card-kicker { position:relative; z-index:1; display:inline-block; margin:0 0 20px; padding:5px 11px; border-radius:99px; background:rgba(221,174,119,.18); color:#9c744b; font-size:10px; letter-spacing:2px; }
+  .share-card strong { position:relative; z-index:1; display:block; margin:0 0 12px; color:#77523d; font-family:Georgia,"Songti SC",serif; font-size:29px; letter-spacing:3px; }
+  .share-card .card-message { position:relative; z-index:1; max-width:245px; margin:0; color:#755e50; font-family:"Songti SC",serif; font-size:18px; line-height:1.8; letter-spacing:1px; }
+  .share-card .card-sub { position:relative; z-index:1; margin:12px 0 0; color:#a1836c; font-size:11px; letter-spacing:1px; }
+  .share-card .card-stamp { position:absolute; left:26px; bottom:27px; color:#bd9875; font-size:11px; letter-spacing:2px; }
+  .share-card .qr-wrap { position:absolute; z-index:2; right:22px; bottom:18px; width:91px; padding:6px 6px 5px; border-radius:9px; background:#fff; box-shadow:0 3px 12px rgba(100,70,45,.12); text-align:center; }
+  .share-card img { width:79px; height:79px; display:block; }
+  .share-card .qr-wrap em { display:block; margin-top:4px; color:#887363; font-style:normal; font-size:8px; white-space:nowrap; }
+  .share-actions { display:flex; gap:9px; margin-top:13px; }
+  @media(max-width:420px) { .share-card { min-height:280px; padding:23px 20px 105px; } .share-card strong { font-size:26px; } .share-card .card-message { font-size:16px; } .share-card .qr-wrap { right:18px; bottom:16px; } }
   .share-actions { display:flex; gap:9px; margin-top:15px; }
   .share-actions button { flex:1; padding:12px 8px; border-radius:999px; background:#fff; font-size:13px; box-shadow:0 3px 12px rgba(120,90,140,.1); }
   .share-actions .primary { background:#e879a1; color:white; }
@@ -205,8 +216,14 @@
 <div id="shareLayer" role="dialog" aria-modal="true" aria-label="分享麦穗捏捏">
   <div class="share-panel">
     <h2>分享麦穗捏捏</h2><p>把快乐分享给朋友，一起捏捏解压</p>
-    <div class="share-card"><strong>麦穗捏捏</strong><small>扫码进入麦穗捏捏 · 开始解压</small>
-      <img id="shareQR" alt="麦穗捏捏首页二维码"><em>长按识别二维码，打开首页</em></div>
+    <div class="share-card" id="shareCard">
+      <span class="card-kicker">A LITTLE JOY FOR YOU</span>
+      <strong>麦穗捏捏</strong>
+      <p class="card-message">把烦恼轻轻一捏，<br>让快乐慢慢回弹。</p>
+      <p class="card-sub">揉一揉 · 捏一捏 · 今天也要好心情</p>
+      <span class="card-stamp">愿你每天都有柔软的小确幸</span>
+      <div class="qr-wrap"><img id="shareQR" alt="扫码打开麦穗捏捏首页二维码"><em>扫码开启快乐</em></div>
+    </div>
     <div class="share-actions"><button id="copyShare">复制链接</button><button id="nativeShare" class="primary">立即分享</button></div>
     <button id="closeShare" class="share-close">关闭</button>
   </div>

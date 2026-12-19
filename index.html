@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#fbe3f1">
-<title>电子捏捏</title>
+<title>麦穗捏捏</title>
 <style>
   :root { --ink:#5b4660; --pill:rgba(255,255,255,.62); --line:rgba(255,255,255,.9); --accent:#ff8fab; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
@@ -38,11 +38,28 @@
   .seg button { padding:8px 18px; border-radius:999px; background:transparent; font-size:13px; transition:.18s; }
   /* 首页：选一只捏捏点进去 */
   #home { position:fixed; inset:0; overflow-y:auto; padding:56px 20px 40px; display:flex; flex-direction:column; align-items:center; }
-  #home h1 { margin:0 0 34px; font-size:40px; letter-spacing:6px; font-weight:800; }
+  #home h1 { margin:0 0 12px; font-size:40px; letter-spacing:6px; font-weight:800; }
   #home > p { margin:10px 0 26px; font-size:15px; opacity:.7; }
   #home section { width:100%; max-width:1040px; margin-bottom:40px; }
   #home h2 { margin:0 0 16px; font-size:20px; letter-spacing:2px; text-align:center; }
   #home h2 small { font-size:12px; font-weight:400; letter-spacing:0; opacity:.6; margin-left:8px; }
+  .home-share { margin:0 0 30px; padding:10px 18px; border-radius:999px; background:rgba(255,255,255,.68); border:1px solid white; box-shadow:0 6px 20px rgba(150,110,170,.14); font-size:13px; }
+  #gameShare { position:fixed; right:18px; bottom:18px; z-index:12; height:44px; padding:0 16px; border-radius:999px; font-size:13px; }
+  body.clean #gameShare { display:none !important; }
+  #shareLayer { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(50,35,60,.38); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  #shareLayer.on { display:flex; }
+  .share-panel { width:min(360px,100%); padding:22px; border-radius:28px; text-align:center; background:linear-gradient(145deg,#fffafd,#f4eaff); border:1px solid rgba(255,255,255,.95); box-shadow:0 22px 70px rgba(50,30,70,.25); }
+  .share-panel h2 { margin:0 0 7px; font-size:23px; letter-spacing:3px; }
+  .share-panel p { margin:0 0 16px; font-size:13px; opacity:.7; }
+  .share-card { padding:18px 16px 14px; border-radius:22px; background:white; box-shadow:0 5px 22px rgba(120,90,140,.12); }
+  .share-card strong { display:block; font-size:19px; letter-spacing:2px; margin-bottom:5px; }
+  .share-card small { display:block; font-size:12px; color:#8b7892; margin-bottom:13px; }
+  .share-card img { width:190px; height:190px; display:block; margin:0 auto 10px; }
+  .share-card em { display:block; font-style:normal; font-size:11px; color:#9b8aa2; }
+  .share-actions { display:flex; gap:9px; margin-top:15px; }
+  .share-actions button { flex:1; padding:12px 8px; border-radius:999px; background:#fff; font-size:13px; box-shadow:0 3px 12px rgba(120,90,140,.1); }
+  .share-actions .primary { background:#e879a1; color:white; }
+  .share-close { margin-top:12px; padding:7px 18px; background:transparent; font-size:13px; opacity:.65; }
   .grid, .grid.big { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 193px)); gap:18px; justify-content:center; }
   .card { display:flex; flex-direction:column; align-items:center; padding:10px 10px 14px; border-radius:24px; text-align:center;
           transition:transform .18s, box-shadow .18s; }
@@ -92,7 +109,9 @@
     .seg button { padding:8px 14px; }
     #hint { top:75%; transform:none; }
     #home { padding:calc(34px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom)); }
-    #home h1 { font-size:30px; margin-bottom:22px; }
+    #home h1 { font-size:30px; margin-bottom:10px; }
+    #gameShare { right:calc(10px + env(safe-area-inset-right)); bottom:calc(88px + env(safe-area-inset-bottom)); }
+    .share-card img { width:180px; height:180px; }
     .grid, .grid.big { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
     .card { padding:10px 10px 14px; border-radius:22px; } .card b { font-size:15px; margin-top:8px; } .card small { font-size:11px; }
   }
@@ -103,8 +122,9 @@
 
 <button id="back" class="pillbtn glass">‹ 全部捏捏</button>
 <button id="cleanExit" aria-label="显示按钮"></button>
+<button id="gameShare" class="pillbtn glass" style="display:none">↗ 分享</button>
 <header>
-  <h1 id="toyTitle">电子捏捏</h1>
+  <h1 id="toyTitle">麦穗捏捏</h1>
 </header>
 
 <div id="hint"><svg viewBox="0 0 200 90" fill="none" stroke="#5b4660" stroke-opacity=".5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 26Q100 60 170 26"/><path d="M34.9 34.7L30 26L39.9 24.4"/><path d="M165.1 34.7L170 26L160.1 24.4"/></svg><i>👆</i></div>
@@ -130,7 +150,8 @@
   </div>
 </div>
 <div id="home">
-  <h1>电子捏捏</h1>
+  <h1>麦穗捏捏</h1>
+  <button id="homeShare" class="home-share">↗ 分享给朋友</button>
   <section>
     <h2>脆皮捏捏</h2>
     <div class="grid big">
@@ -180,6 +201,15 @@
       <button class="card glass" data-toy="slime" data-name="史莱姆"><span class="thumb"></span><b>史莱姆</b></button>
     </div>
   </section>
+</div>
+<div id="shareLayer" role="dialog" aria-modal="true" aria-label="分享麦穗捏捏">
+  <div class="share-panel">
+    <h2>分享麦穗捏捏</h2><p>把快乐分享给朋友，一起捏捏解压</p>
+    <div class="share-card"><strong>麦穗捏捏</strong><small>扫码进入麦穗捏捏 · 开始解压</small>
+      <img id="shareQR" alt="麦穗捏捏首页二维码"><em>长按识别二维码，打开首页</em></div>
+    <div class="share-actions"><button id="copyShare">复制链接</button><button id="nativeShare" class="primary">立即分享</button></div>
+    <button id="closeShare" class="share-close">关闭</button>
+  </div>
 </div>
 <div id="err"></div>
 
@@ -3080,10 +3110,32 @@ function hintDom() {
   }
 }
 controls.addEventListener('start', () => { if (playing) hintDone('rot'); });
+// ── 分享：二维码始终指向站点首页 ──
+const HOME_URL = 'https://allniu.github.io/cuipinienie/';
+const shareLayer = document.getElementById('shareLayer');
+function openShare() {
+  document.getElementById('shareQR').src = 'https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data=' + encodeURIComponent(HOME_URL);
+  shareLayer.classList.add('on');
+}
+function closeShare() { shareLayer.classList.remove('on'); }
+document.getElementById('homeShare').onclick = openShare;
+document.getElementById('gameShare').onclick = openShare;
+document.getElementById('closeShare').onclick = closeShare;
+shareLayer.addEventListener('click', e => { if (e.target === shareLayer) closeShare(); });
+document.getElementById('copyShare').onclick = async () => {
+  const b = document.getElementById('copyShare');
+  try { await navigator.clipboard.writeText(HOME_URL); b.textContent = '已复制链接'; }
+  catch (e) { const t = document.createElement('textarea'); t.value = HOME_URL; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); b.textContent = '已复制链接'; } catch (_) { b.textContent = HOME_URL; } t.remove(); }
+  setTimeout(() => { b.textContent = '复制链接'; }, 1800);
+};
+document.getElementById('nativeShare').onclick = async () => {
+  if (navigator.share) { try { await navigator.share({ title:'麦穗捏捏', text:'来玩麦穗捏捏，一起解压！', url:HOME_URL }); } catch (e) { if (e.name !== 'AbortError') openShare(); } }
+  else document.getElementById('copyShare').click();
+};
 function enterToy(el) {
   loadToy(el.dataset.toy); hintStart(TOYS[el.dataset.toy]);
   document.getElementById('toyTitle').textContent = el.dataset.name;
-  document.body.classList.add('playing'); playing = true;
+  document.body.classList.add('playing'); playing = true; document.getElementById('gameShare').style.display = 'block';
   resize(); homeCam();
   if (TOYS[el.dataset.toy].top) { camera.position.set(0, 4.3, 4.3); controls.target.set(0, 0.25, 0); controls.update(); }      // 扁平的捏捏：从斜上方看
   if (innerWidth < innerHeight * 0.8 && !TOYS[el.dataset.toy].fluid) {      // 手机竖屏：镜头再拉近，捏捏看起来大 20%；但横着很长的（胡萝卜、热狗）拉近到刚好不出屏幕为止
@@ -3099,7 +3151,7 @@ document.getElementById('reset').onclick = () => {        // 重置：当前这�
 document.getElementById('back').onclick = () => {
   for (const f of fingers) scene.remove(f.mesh);
   fingers.length = 0; touches.clear(); controls.enabled = true;
-  playing = false; document.body.classList.remove('playing'); hintStop();
+  playing = false; document.body.classList.remove('playing'); document.getElementById('gameShare').style.display = 'none'; hintStop();
 };
 makeThumbs();
 requestAnimationFrame(frame);
